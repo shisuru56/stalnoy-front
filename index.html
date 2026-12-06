@@ -838,6 +838,27 @@ body.noears7 #teamL,body.noears7 #teamR{display:none!important}
 #menu .box{background:linear-gradient(#1d1c19,#121210)!important;border:1px solid rgba(255,214,140,.18)!important}
 
 </style>
+<style>
+/* SF: уведомление для игроков старой версии */
+#sfLegacyNotice{position:fixed;inset:0;margin:auto;width:min(560px,calc(100% - 32px));max-width:100%;max-height:calc(100% - 32px);overflow:auto;padding:0;border:1px solid #857044;border-radius:8px;color:#e8eadf;background:linear-gradient(155deg,#252b20,#111612 75%);box-shadow:0 24px 90px #000b;font-family:Rubik,system-ui,sans-serif;z-index:2147483647;user-select:text;-webkit-user-select:text}
+#sfLegacyNotice::backdrop{background:rgba(6,9,7,.82);backdrop-filter:blur(4px)}
+#sfLegacyNotice .sf-legacy-head{padding:18px 24px 15px;border-bottom:1px solid #ffffff19;background:linear-gradient(90deg,#d9a74b19,transparent);color:#e3ad52;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+#sfLegacyNotice .sf-legacy-body{padding:24px}
+#sfLegacyNotice h2{font:400 clamp(22px,5vw,29px)/1.22 'Russo One',Rubik,system-ui,sans-serif;letter-spacing:.01em;color:#f2e8cd;margin:0 0 16px}
+#sfLegacyNotice p{font-size:15px;line-height:1.55;color:#d4d8cb;margin:0 0 14px}
+#sfLegacyNotice .sf-legacy-hint{border-left:3px solid #cfa551;background:#d9a74b0e;padding:12px 14px;margin:17px 0 0;font-size:13px;color:#d0cbbb;line-height:1.55}
+#sfLegacyNotice .sf-legacy-actions{display:flex;flex-direction:column;gap:10px;padding:0 24px 24px}
+#sfLegacyNotice .sf-legacy-site,#sfLegacyNotice .sf-legacy-tg,#sfLegacyNotice .sf-legacy-close{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:44px;padding:12px 15px;border-radius:4px;text-align:center;text-decoration:none;white-space:normal;font:700 14px Rubik,system-ui,sans-serif;cursor:pointer}
+#sfLegacyNotice .sf-legacy-site{background:linear-gradient(#697b45,#44552c);border:1px solid #9cac70;color:#f5f2df}
+#sfLegacyNotice .sf-legacy-site:hover{background:#71854b}
+#sfLegacyNotice .sf-legacy-tg{background:linear-gradient(#efbe62,#bc812a);border:1px solid #ffda8b;color:#211709}
+#sfLegacyNotice .sf-legacy-tg:hover{background:#f4c778}
+#sfLegacyNotice .sf-legacy-close{background:#2c3328;border:1px solid #737b5c77;color:#d9dfcf;font-weight:500}
+#sfLegacyNotice .sf-legacy-close:hover{border-color:#e3a63b;color:#fff}
+#sfLegacyNotice :focus-visible{outline:2px solid #f5c96f;outline-offset:3px}
+#sfLegacyNotice .sf-legacy-address{margin:-3px 0 1px;text-align:center;font-size:12px;color:#a8af9e;overflow-wrap:anywhere;user-select:text}
+@media(max-width:480px){#sfLegacyNotice .sf-legacy-head{padding:14px 18px}#sfLegacyNotice .sf-legacy-body{padding:18px}#sfLegacyNotice .sf-legacy-actions{padding:0 18px 18px}}
+</style>
 </head>
 <body>
 <div id="lockHint" hidden style="position:fixed;left:50%;top:62%;transform:translateX(-50%);z-index:30;background:rgba(10,12,10,.72);color:#f0e6c8;font:600 14px Rubik,sans-serif;padding:10px 16px;border-radius:6px;pointer-events:none;text-align:center">Щёлкните по экрану — мышь будет управлять камерой и прицелом, как в WoT<br><small style="opacity:.75;font-weight:400">ЛКМ — выстрел · ПКМ (клик по танку) — автоприцел · ПКМ (держать) — фиксация башни · Shift/колесо — снайперский режим · R/F — круиз-контроль · Esc — отпустить мышь</small></div>
@@ -934,6 +955,36 @@ body.noears7 #teamL,body.noears7 #teamR{display:none!important}
 <div id="fps" hidden></div><div id="toast"></div>
 
 <div id="pubLoad" style="position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;background:#14170f;color:#e8e1c9;font:15px Rubik,sans-serif"><div style="width:min(420px,86vw);text-align:center"><div style="font:30px 'Russo One',sans-serif;letter-spacing:.04em;margin-bottom:6px">СТАЛЬНОЙ ФРОНТ</div><div id="pubTxt" style="opacity:.75;margin-bottom:14px">Загрузка игры…</div><div style="height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden"><div id="pubBar" style="height:100%;width:0;background:linear-gradient(90deg,#c9a24a,#f2c14e);transition:width .2s"></div></div><div id="pubErr" style="display:none;margin-top:14px;color:#ff9a8a"></div></div></div>
+
+<!-- SF: уведомление о переносе аккаунтов. Показывается при каждом открытии игры. -->
+<dialog id="sfLegacyNotice" aria-labelledby="sfLegacyTitle" aria-describedby="sfLegacyText">
+  <div class="sf-legacy-head">Стальной фронт · Важное объявление</div>
+  <div class="sf-legacy-body">
+    <h2 id="sfLegacyTitle">Вы находитесь в старой версии игры</h2>
+    <p id="sfLegacyText">Уважаемые танкисты! Эта версия «Стального фронта» на GitHub устарела.</p>
+    <p>Если вы хотите перенести свой аккаунт и игровой прогресс в основную версию игры, напишите разработчику через Telegram проекта.</p>
+    <div class="sf-legacy-hint"><strong>Перед переносом:</strong> сохраните свой прогресс через меню игры — «Сохранить в файл». Укажите свой игровой ник и сохраните полученный JSON-файл для переноса. Не отправляйте пароли.</div>
+  </div>
+  <div class="sf-legacy-actions">
+    <a class="sf-legacy-site" href="https://stalnoy-front.ru/" target="_blank" rel="noopener noreferrer">Перейти на основной сайт игры</a>
+    <div class="sf-legacy-address">stalnoy-front.ru</div>
+    <a class="sf-legacy-tg" href="https://t.me/stalnoy_front_game" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.5 2.8 10.8c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5L18.6 6.7c.5-.3 1-.1.6.2l-9.1 8.3-.4 4.9c.6 0 .9-.3 1.2-.6l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.9l3.2-15.1c.3-1.3-.5-1.9-1.5-1.4Z"/></svg>Перейти в Telegram</a>
+    <div class="sf-legacy-address">@stalnoy_front_game</div>
+    <button class="sf-legacy-close" id="sfLegacyClose" type="button" autofocus>Продолжить в старой версии</button>
+  </div>
+</dialog>
+<script>
+(function(){
+  var notice=document.getElementById('sfLegacyNotice');
+  var close=document.getElementById('sfLegacyClose');
+  close.addEventListener('click',function(){notice.close();});
+  notice.addEventListener('cancel',function(event){event.preventDefault();});
+  notice.addEventListener('keydown',function(event){event.stopPropagation();});
+  notice.addEventListener('keyup',function(event){event.stopPropagation();});
+  notice.showModal();
+})();
+</script>
+
 <script>(async()=>{const F=[["config.js"], ["lib.js"], ["d1.js"], ["d2.1.js", "d2.2.js"], ["d3.1.js", "d3.2.js", "d3.3.js", "d3.4.js"], ["d4.js"], ["m1.1.js", "m1.2.js", "m1.3.js"], ["m2.1.js", "m2.2.js", "m2.3.js"], ["game.1.js", "game.2.js", "game.3.js"]],TOTAL=71692793,V='1d073b67',bar=document.getElementById('pubBar'),txt=document.getElementById('pubTxt');let got=0;
 const mb=n=>(n/1048576).toFixed(0);const upd=()=>{bar.style.width=Math.min(100,got/TOTAL*100).toFixed(1)+'%';txt.textContent='Загрузка игры… '+mb(got)+' из '+mb(TOTAL)+' МБ';};
 try{for(const G of F){const parts=[];for(const f of G){const r=await fetch(f+'?v='+V,{cache:'force-cache'});if(!r.ok)throw new Error(f+': '+r.status);const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;upd();}}
